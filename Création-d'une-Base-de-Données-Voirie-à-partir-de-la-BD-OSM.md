@@ -225,14 +225,17 @@ Une fois la base téléchargée, il faut l'importer dans PostgreSQL via Osmosis,
 La base est ensuite disponible dans PostgreSQL. 
 
 
+
 ## **III. Requête sur les différents tags**
 
 L’étape suivante consiste à créer un scripts de requêtes SQL pour afficher la carte voulue avec les données pertinentes.
 
 
+
 ### 1. Tags utilisés
 
 Après différentes recherches sur le wiki OpenStreetMap, les tags suivants ont été retenus pour leur pertinence, dans le contexte d’une base de données « voirie » :
+
 
 
 **Highway** 
@@ -248,6 +251,7 @@ _Routes principales :_
 - highway=residential
 - highway=service
 
+
 _Routes de liaison :_
 
 - highway=motorway_link
@@ -255,6 +259,7 @@ _Routes de liaison :_
 - highway=primary_link
 - highway=secondary_link
 - highway=tertiary_link
+
 
 _Routes spéciales :_
 
@@ -265,6 +270,7 @@ _Routes spéciales :_
 
 - sidewalk=both/left/right/no (trottoirs)
 
+
 _Autres_
 
 - highway=escape
@@ -274,6 +280,7 @@ _Autres_
 - highway=motorway_junction
 - highway=passing_place
 - highway=rest_area
+
 
 
 **Cycleway**
@@ -292,6 +299,7 @@ _Autres_
 - amenity=compressed_air
 
 
+
 **Footway**
 
 - highway=footway
@@ -308,6 +316,7 @@ Cycleway
 http://wiki.openstreetmap.org/wiki/Key:cycleway
 Footway
 http://wiki.openstreetmap.org/wiki/Key:footway
+
 
 
 ### 2. Syntaxe des requêtes SQL
@@ -330,7 +339,9 @@ On utilisera la syntaxe (1) pour la majorité des requêtes, et la syntaxe (2) p
 Nous allons donc définir une requête permettant de regrouper toutes les ways de voirie dans une seule couche, de même pour les nodes.
 
 
+
 **2.1. Requête SQL – Ways**
+
 
 Highway
 > _select * from ways where tags @> '"highway"=>"motorway"'_
@@ -373,6 +384,7 @@ Highway
 > _select * from ways where tags -> 'motor_vehicle' = 'no'_
 
 
+
 Cycleway
 > _select * from ways where tags @> '"highway"=>"cycleway"'_
 
@@ -384,6 +396,7 @@ Cycleway
 
 > _except_
 > _select * from ways where tags -> 'bicycle' = 'no'_
+
 
 
 Footway
@@ -402,7 +415,9 @@ On utilise « except » pour retirer certaines données de notre base. Dans no
 Notons que les lignes de requête « except » utilisent la syntaxe (2), car on doit utiliser le signe «!= » signifiant « différent de », qu’il n’est pas possible de faire avec une syntaxe (1) puisque le signe = se représente « => ». De plus, la requête étant terminée par cette syntaxe (2), il n’est pas nécessaire d’ajouter «::hstore » (qui doit être ajouté à la fin d’une requête utilisant la syntaxe (1) ).
 
 
+
 **2.2. Requête SQL - Nodes**
+
 
 > _select * from nodes where tags @> '"highway"=>"escape"'_
 
@@ -440,7 +455,9 @@ Notons que les lignes de requête « except » utilisent la syntaxe (2), car o
 Une fois les requêtes écrites, il est possible de les lancer dans PostgreSQL afin de les tester. Si le résultat est correct, on peut les lancer dans Qgis.
 
 
+
 ## **IV. Charger les données dans QGIS et charger le fond de carte**
+
 
 Avant de lancer les requêtes, nous allons charger le fond de carte. Nous utiliserons le fond de carte OSM Mapnik. Attention, charger ce fond de carte modifie le système de coordonnées de référence, qui devient EPSG:3857, WGS 84 Pseudo-mercator. Veillez donc à bien conserver ce système de coordonnées à chaque utilisation.
 
@@ -457,6 +474,7 @@ Une fois les résultats obtenus, cliquez sur « Charger en tant que nouvelle co
 Nommez votre couche et cliquez sur « Charger ! ».
 
 Votre couche est désormais visible sur QGIS.
+
 
 
 ## **V. Exporter les données**
@@ -495,7 +513,9 @@ http://www.gdal.org/ogr_formats.html. Des variantes dans le script peuvent appar
 Conseil : Noter le système de coordonnées de référence (dans l’exemple : EPSG:3857) dans le nom du fichier permet de se rappeler de la projection à utiliser.
 
 
+
 ### **2. Compression des fichiers au format zip**
+
 
 Pour compresser les fichiers préalablement exportés en shapefile, nous utiliserons « p7zip ».
 Consulter la page : https://doc.ubuntu-fr.org/p7zip pour les instructions d’installation (Installer le package « p7zip-full »). 
