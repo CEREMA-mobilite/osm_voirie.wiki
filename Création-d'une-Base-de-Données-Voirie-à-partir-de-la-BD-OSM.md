@@ -1,7 +1,10 @@
 _Tutoriel basé sur un système d’exploitation Ubuntu 16.04 LTS_
+_pré-requis : connaitre le contenu de la base OSM + installer (postgresql avec le schéma OSM + osmosis)_
+_faire un résumé des étapes avec un lien interne dans la page vers chaque paragraphe_
+_exemple [1. extraire les données](extraire) 
 
 
-## **I. Extraire les données depuis la base OSM**
+## **[I. Extraire les données depuis la base OSM|extraire]**
 
 Pour extraire les données depuis la BD OSM, plusieurs possibilités : 
 
