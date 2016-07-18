@@ -20,7 +20,7 @@ Se rendre sur "http://download.geofabrik.de/" puis sélectionner la zone voulue.
 
 ## **II. Importer les données dans PostgreSQL**
 
-Une fois la base téléchargée, il faut l'importer dans PostgreSQL via Osmosis, en utilisant ce script : 
+Une fois les données (fichier .pbf ou .osm) téléchargées, il faut les importer dans PostgreSQL via Osmosis, en utilisant ce script : 
 
 > _osmosis --read-pbf file="SOURCE_DU_FICHIER.PBF" --write-pgsql host="VOTRE_ID_HOST" database="NOM_BASE_DE_DONNEES" user="NOM_UTILISATEUR" password="MOT_DE_PASSE"_
 
