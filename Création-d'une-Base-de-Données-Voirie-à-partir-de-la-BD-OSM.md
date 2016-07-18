@@ -229,9 +229,10 @@ La base est ensuite disponible dans PostgreSQL.
 
 
 
-## **III. Requête sur les différents tags**
+## **III. Requête SQL sur les tags Voirie/Vélo/Marche**
 
 L’étape suivante consiste à créer un scripts de requêtes SQL pour afficher la carte voulue avec les données pertinentes.
+Dans un 1er temps, les requêtes peuvent mises au point dans PostgreSQL puis lorsque leur résultat est correct, on peut les lancer dans QGIS pour visualiser les données.
 
 
 
@@ -454,8 +455,6 @@ Notons que les lignes de requête « except » utilisent la syntaxe (2), car o
 
 > _or tags @> '"service:bicycle:pump"=>"yes"'::hstore_
 
-
-Une fois les requêtes écrites, il est possible de les lancer dans PostgreSQL afin de les tester. Si le résultat est correct, on peut les lancer dans Qgis.
 
 
 
