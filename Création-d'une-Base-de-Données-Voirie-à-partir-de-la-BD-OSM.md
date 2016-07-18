@@ -4,7 +4,7 @@ _faire un résumé des étapes avec un lien interne dans la page vers chaque par
 _exemple [1) Extraire les données](#I. Extraire les données) 
 
 
-## **I. Extraire les données**
+## **i-Extraire-les-données**
 
 Pour extraire les données depuis la BD OSM, plusieurs possibilités : 
 
