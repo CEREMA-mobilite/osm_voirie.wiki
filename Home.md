@@ -11,3 +11,4 @@ Le wiki comprend 3 parties, plus une introduction:
 - paramètres utilisés par les calculateurs d'itinéraires: de plus en plus de logiciels de calcul d'itinéraires, routiers ou multimodaux (OpenTripPlanner, etc.) s'appuient ; néanmoins il n'est pas évident de savoir quels sont précisément les éléments de données OSM (tags, valeurs des tags, relations) qui sont pris en compte ; l'objectif de cette partie est de référencer la documentation existante, au moins pour OTP;
 
 - mise en oeuvre d'un serveur carto web interactive vélo ou marche à pied; en prenant l'exemple du Pays de Gex qui a documenté la production d'une carte cyclable OSM, on décrira son utilisation avec les données du Pays d'Aix.
+
