@@ -3,7 +3,7 @@
 L'objectif de ces pages est documenter la manière dont les données concernant la voirie sont décrites dans la base OpenStreetMap.
 
 
-Le wiki comprend 3 parties, plus une introduction:
+Le wiki comprend plusieurs parties :
 - l'intro présente les sources de documentation existantes sur la voirie, le trafic routier, le vélo et la marche dans OSM (wiki OSM notamment)
 
 - extraction de couches SIG à partir des données OpenStreetMap: l'objectif est de permettre à un géomaticien de travailler avec des couches (de points, de lignes, de surfaces) comprenant les éléments de données utiles d'OSM en matière de voirie (en distinguant ce qui concerne les automobilistes, les cyclistes, les piétons);
